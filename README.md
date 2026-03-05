@@ -1,35 +1,23 @@
 # Merqedes Auto Dealer
 
-Description:
-A car dealership web application developed in Django. The system allows you to view cars, manage users, upload files, use the REST API, and export data.
+Django car dealership web application.
 
 ## Technologies
 
-* Python
-* Django
-* Django REST Framework
-* SQLite / PostgreSQL
-* HTML / CSS / JavaScript
-
-## Installation
-
-```bash
-git clone https://github.com/USERNAME/merqedes-auto-dealer.git
-cd merqedes-auto-dealer
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-```
+- Python
+- Django
+- Django REST Framework
+- SQLite / PostgreSQL
+- HTML CSS JavaScript
 
 ## Run project
 
 ```bash
+python -m venv venv
+venv\Scripts\activate
+
+pip install -r requirements.txt
+
 python manage.py migrate
 python manage.py runserver
-```
-
-## Run tests
-
-```bash
-pytest
 ```
