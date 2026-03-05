@@ -1,0 +1,52 @@
+@startuml Deployment Diagram - Merqedes Dealer (Production)
+!theme plain
+skinparam nodeStyle rectangle
+skinparam componentStyle rectangle
+title Physical architecture of the system in production
+
+' ========== NODES ==========
+node "**Client**\n(Workstation / Device)" as client {
+  component [Browser] as browser
+  note right of browser
+    User agent
+    HTTPS requests
+  end note
+}
+
+node "**Web Server**\n(Linux host)" as webserver {
+  component [Nginx] as nginx
+  artifact "nginx.conf\nreverse proxy\nstatic / media routes" as nginx_conf
+  nginx .. nginx_conf : config
+}
+
+node "**Web Application**\n(Application server host)" as appserver {
+  component [Gunicorn] as gunicorn
+  component [Django Application] as django
+  artifact "config.wsgi\nDjango project" as wsgi
+  gunicorn .. wsgi : runs
+  django .. gunicorn : served by
+}
+
+node "**Database**\n(Database server host)" as dbserver {
+  database "PostgreSQL" as postgres
+  artifact "merqedes_dealer\n(schema, tables)" as db_schema
+  postgres .. db_schema : stores
+}
+
+node "**File Storage**\n(Storage host / volumes)" as filestorage {
+  artifact "Static files\n/staticfiles/" as static_root
+  artifact "Media files\n/media/" as media_root
+  note bottom of filestorage
+    Uploaded documents, images,
+    avatars, export outputs
+  end note
+}
+
+' ========== CONNECTIONS ==========
+client -down-> webserver : **HTTPS**\n(443) / HTTP (80)\nrequests, responses
+webserver -down-> appserver : **HTTP**\n(8000)\nproxy_pass to Gunicorn
+webserver -down-> filestorage : **File system**\n/static/, /media/\n(alias)
+appserver -down-> dbserver : **TCP**\n(5432)\npsycopg2, ORM
+appserver -down-> filestorage : **Read/Write**\ncollectstatic, uploads,\nexports
+
+@enduml

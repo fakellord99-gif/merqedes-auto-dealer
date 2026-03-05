@@ -1,0 +1,24 @@
+@startuml File Upload - Sequence Diagram
+actor User
+participant "Browser/Client" as Client
+participant "DocumentViewSet" as View
+participant "DocumentUploadService" as Service
+participant "DocumentRepository" as Repo
+participant "ActivityLog" as Log
+database "Media Storage" as Media
+
+User -> Client : Select file, submit form
+Client -> View : POST /api/documents/ (multipart)
+View -> View : Validate request
+View -> Service : upload(user, file, doc_type, ...)
+Service -> Service : get_mime_type(file)
+Service -> Service : Check size limit
+Service -> Service : Validate MIME type
+Service -> Repo : create(user, file, ...)
+Repo -> Media : Save file to MEDIA_ROOT
+Repo --> Service : Document instance
+Service --> View : doc
+View -> Log : ActivityLogService.log(user, "upload")
+View --> Client : 201 + Document JSON
+Client --> User : Show success
+@enduml

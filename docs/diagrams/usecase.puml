@@ -1,0 +1,89 @@
+@startuml Merqedes Dealer - Use Case Diagram
+!theme plain
+left to right direction
+skinparam actorStyle awesome
+
+actor "Guest" as Guest
+actor "Customer" as Customer
+actor "Manager" as Manager
+actor "Admin" as Admin
+
+Guest <|-- Customer
+Customer <|-- Manager
+Manager <|-- Admin
+
+rectangle "Merqedes Dealer System" {
+  usecase "Browse cars" as UC1
+  usecase "View car details" as UC2
+  usecase "Search / filter cars" as UC3
+  usecase "Register" as UC4
+  usecase "Login" as UC5
+  usecase "Logout" as UC6
+  usecase "View dashboard" as UC7
+  usecase "Add to favorites" as UC8
+  usecase "Remove from favorites" as UC9
+  usecase "Book test drive" as UC10
+  usecase "View my bookings" as UC11
+  usecase "Cancel booking" as UC12
+  usecase "Place order" as UC13
+  usecase "View my orders" as UC14
+  usecase "Submit trade-in request" as UC15
+  usecase "Upload documents" as UC16
+  usecase "View my documents" as UC17
+  usecase "Write review" as UC18
+  usecase "View notifications" as UC19
+  usecase "Export data (Excel/Word/PDF)" as UC20
+  usecase "Confirm test drive" as UC21
+  usecase "Manage bookings" as UC22
+  usecase "Manage orders" as UC23
+  usecase "Approve reviews" as UC24
+  usecase "Manage leads" as UC25
+  usecase "Manage users and roles" as UC26
+  usecase "Manage cars (CRUD)" as UC27
+  usecase "View activity log" as UC28
+}
+
+Guest --> UC1
+Guest --> UC2
+Guest --> UC3
+Guest --> UC4
+Guest --> UC5
+
+Customer --> UC5
+Customer --> UC6
+Customer --> UC7
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC8
+Customer --> UC9
+Customer --> UC10
+Customer --> UC11
+Customer --> UC12
+Customer --> UC13
+Customer --> UC14
+Customer --> UC15
+Customer --> UC16
+Customer --> UC17
+Customer --> UC18
+Customer --> UC19
+Customer --> UC20
+
+Manager --> UC21
+Manager --> UC22
+Manager --> UC23
+Manager --> UC24
+Manager --> UC25
+Manager --> UC27
+
+Admin --> UC26
+Admin --> UC27
+Admin --> UC28
+Admin --> UC22
+Admin --> UC23
+
+UC10 ..> UC1 : <<include>>
+UC13 ..> UC2 : <<include>>
+UC18 ..> UC2 : <<include>>
+
+@enduml

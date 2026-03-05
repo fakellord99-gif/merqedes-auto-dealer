@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ car.car_model.brand.name }} {{ car.car_model.name }} - Merqedes Dealer{% endblock %}
+{% block content %}
+<nav class="mb-3"><a href="{% url 'car_list' %}">Cars</a> &rarr; {{ car.car_model.brand.name }} {{ car.car_model.name }}</nav>
+<div class="row">
+    <div class="col-lg-6">
+        {% with imgs=car.images.all %}
+        {% if imgs %}
+        <div id="carousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                {% for img in imgs %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <img src="{{ img.image.url }}" class="d-block w-100" alt="{{ img.caption }}" style="max-height:400px;object-fit:contain">
+                </div>
+                {% endfor %}
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+        </div>
+        {% else %}
+        <div class="bg-secondary rounded d-flex align-items-center justify-content-center" style="height:300px"><i class="bi bi-car-front text-white display-1"></i></div>
+        {% endif %}
+        {% endwith %}
+    </div>
+    <div class="col-lg-6">
+        <h1>{{ car.car_model.brand.name }} {{ car.car_model.name }}</h1>
+        <p class="text-muted">VIN: {{ car.vin }} &bull; Year: {{ car.year }} &bull; {{ car.mileage }} km</p>
+        <h3 class="text-primary">{{ car.price }} €</h3>
+        <p class="badge bg-{% if car.status == 'available' %}success{% else %}secondary{% endif %}">{{ car.get_status_display }}</p>
+        {% if car.description %}<p>{{ car.description }}</p>{% endif %}
+        {% if user.is_authenticated %}
+        <a href="{% url 'book_test_drive' car.pk %}" class="btn btn-primary me-2">Book test drive</a>
+        {% endif %}
+        <hr>
+        <h5>Specifications</h5>
+        <table class="table table-sm">
+            {% for spec in car.specifications.all %}
+            <tr><td>{{ spec.name }}</td><td>{{ spec.value }}</td></tr>
+            {% empty %}
+            <tr><td colspan="2">No specifications.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

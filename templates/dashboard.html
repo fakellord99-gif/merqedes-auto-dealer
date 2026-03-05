@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Merqedes Dealer{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+<p>Welcome, {{ user.email }}.</p>
+<div class="row g-3">
+    <div class="col-md-4"><a href="{% url 'my_bookings' %}" class="card text-decoration-none text-dark p-3"><div class="card-body"><i class="bi bi-calendar-check display-6 text-primary"></i><h5 class="mt-2">My bookings</h5><p class="text-muted small mb-0">Test drive bookings</p></div></a></div>
+    <div class="col-md-4"><a href="{% url 'my_orders' %}" class="card text-decoration-none text-dark p-3"><div class="card-body"><i class="bi bi-bag display-6 text-primary"></i><h5 class="mt-2">My orders</h5><p class="text-muted small mb-0">Purchase orders</p></div></a></div>
+    <div class="col-md-4"><a href="{% url 'my_documents' %}" class="card text-decoration-none text-dark p-3"><div class="card-body"><i class="bi bi-file-earmark display-6 text-primary"></i><h5 class="mt-2">Documents</h5><p class="text-muted small mb-0">Uploaded documents</p></div></a></div>
+    <div class="col-md-4"><a href="{% url 'export_report' %}" class="card text-decoration-none text-dark p-3"><div class="card-body"><i class="bi bi-download display-6 text-primary"></i><h5 class="mt-2">Export</h5><p class="text-muted small mb-0">Excel, Word, PDF</p></div></a></div>
+    <div class="col-md-4"><a href="{% url 'car_list' %}" class="card text-decoration-none text-dark p-3"><div class="card-body"><i class="bi bi-car-front display-6 text-primary"></i><h5 class="mt-2">Browse cars</h5><p class="text-muted small mb-0">Catalog</p></div></a></div>
+</div>
+{% endblock %}

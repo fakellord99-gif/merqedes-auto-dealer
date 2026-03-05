@@ -1,0 +1,19 @@
+@startuml API Call - Sequence (e.g. GET /api/cars/)
+actor Client
+participant "DRF Router" as Router
+participant "CarViewSet" as ViewSet
+participant "CarRepository" as Repo
+database "PostgreSQL" as DB
+
+Client -> Router : GET /api/cars/?brand=1&min_price=10000
+Router -> ViewSet : list(request)
+ViewSet -> ViewSet : get_queryset()
+ViewSet -> Repo : get_queryset_optimized()
+Repo -> DB : select_related, prefetch_related, filter
+DB --> Repo : QuerySet
+Repo --> ViewSet : QuerySet
+ViewSet -> ViewSet : Pagination
+ViewSet -> ViewSet : CarListSerializer(data)
+ViewSet --> Router : Response(200, JSON)
+Router --> Client : JSON list of cars
+@enduml

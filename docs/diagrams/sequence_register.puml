@@ -1,0 +1,24 @@
+@startuml Registration - Sequence Diagram
+actor User
+participant "Browser" as Browser
+participant "RegisterView" as View
+participant "RegisterForm" as Form
+participant "RoleRepository" as Repo
+participant "User Model" as UserModel
+participant "UserProfile" as Profile
+participant "ActivityLog" as Log
+
+User -> Browser : Fill registration form
+Browser -> View : POST /accounts/register/
+View -> Form : Form(data=request.POST)
+Form -> Form : clean_email(), clean()
+Form -> UserModel : User.objects.create_user(...)
+UserModel -> Repo : get_customer_role()
+Repo --> UserModel : Role
+UserModel --> Form : user
+Form -> Profile : get_or_create(user=user)
+View -> View : login(request, user)
+View -> Log : ActivityLogService.log(user, "register")
+View --> Browser : Redirect to home
+Browser --> User : Logged in
+@enduml

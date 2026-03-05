@@ -1,0 +1,220 @@
+@startuml Merqedes Dealer - Domain Class Diagram
+!theme plain
+skinparam classAttributeIconSize 0
+
+class User <<AbstractUser>> {
+  - email : EmailField
+  - password : str
+  - first_name : str
+  - last_name : str
+  - phone : str
+  - role_id : FK
+  - is_staff : bool
+  - is_active : bool
+  - date_joined : datetime
+  --
+  + is_customer : bool <<property>>
+  + is_manager : bool <<property>>
+  + is_admin_role : bool <<property>>
+}
+
+class Role {
+  - name : RoleName
+  - display_name : str
+  - created_at : datetime
+  --
+  + permissions : M2M Permission
+}
+
+class UserProfile {
+  - avatar : ImageField
+  - address : text
+  - date_of_birth : date
+  - created_at : datetime
+  - updated_at : datetime
+}
+
+class CarBrand {
+  - name : str
+  - country : str
+  - logo : ImageField
+  - created_at : datetime
+}
+
+class CarCategory {
+  - name : str
+  - slug : str
+  - description : text
+  - created_at : datetime
+}
+
+class CarModel {
+  - name : str
+  --
+  + brand_id : FK
+  + category_id : FK
+}
+
+class Car {
+  - vin : str
+  - year : int
+  - price : Decimal
+  - mileage : int
+  - color : str
+  - status : Status
+  - description : text
+  - created_at : datetime
+  - updated_at : datetime
+}
+
+class CarImage {
+  - image : ImageField
+  - caption : str
+  - is_primary : bool
+  - order : int
+}
+
+class CarSpecification {
+  - name : str
+  - value : str
+}
+
+class FavoriteCar {
+  - created_at : datetime
+}
+
+class TestDriveBooking {
+  - preferred_date : date
+  - preferred_time : time
+  - status : Status
+  - notes : text
+  - created_at : datetime
+  - updated_at : datetime
+}
+
+class Order {
+  - total_amount : Decimal
+  - status : Status
+  - delivery_address : text
+  - notes : text
+  - created_at : datetime
+  - updated_at : datetime
+}
+
+class Payment {
+  - amount : Decimal
+  - method : Method
+  - status : Status
+  - transaction_id : str
+  - paid_at : datetime
+  - created_at : datetime
+}
+
+class TradeInRequest {
+  - make : str
+  - model : str
+  - year : int
+  - mileage : int
+  - vin : str
+  - estimated_value : Decimal
+  - status : Status
+  - notes : text
+  - created_at : datetime
+  - updated_at : datetime
+}
+
+class Document {
+  - doc_type : DocumentType
+  - file : FileField
+  - original_filename : str
+  - mime_type : str
+  - file_size : int
+  - description : str
+  - created_at : datetime
+}
+
+class Review {
+  - rating : int
+  - title : str
+  - text : text
+  - is_approved : bool
+  - created_at : datetime
+  - updated_at : datetime
+}
+
+class Notification {
+  - notification_type : NotificationType
+  - title : str
+  - message : text
+  - link : URL
+  - is_read : bool
+  - created_at : datetime
+}
+
+class ActivityLog {
+  - action : ActionType
+  - model_name : str
+  - object_id : int
+  - message : text
+  - ip_address : str
+  - user_agent : str
+  - created_at : datetime
+}
+
+class ExportHistory {
+  - export_format : Format
+  - export_type : str
+  - file_name : str
+  - created_at : datetime
+}
+
+class Lead {
+  - name : str
+  - email : str
+  - phone : str
+  - source : Source
+  - status : Status
+  - message : text
+  - created_at : datetime
+  - updated_at : datetime
+}
+
+class Promotion {
+  - title : str
+  - slug : str
+  - description : text
+  - discount_percent : Decimal
+  - fixed_discount : Decimal
+  - status : Status
+  - starts_at : datetime
+  - ends_at : datetime
+  - created_at : datetime
+  - updated_at : datetime
+}
+
+User "1" -- "0..1" UserProfile : profile
+User "N" -- "1" Role : role
+CarBrand "1" -- "N" CarModel : models
+CarCategory "1" -- "N" CarModel : car_models
+CarModel "1" -- "N" Car : cars
+Car "1" -- "N" CarImage : images
+Car "1" -- "N" CarSpecification : specifications
+User "1" -- "N" FavoriteCar : favorite_cars
+Car "1" -- "N" FavoriteCar : favorited_by
+User "1" -- "N" TestDriveBooking : test_drive_bookings
+Car "1" -- "N" TestDriveBooking : test_drive_bookings
+User "1" -- "N" Order : orders
+Car "1" -- "N" Order : orders
+Order "1" -- "N" Payment : payments
+User "1" -- "N" TradeInRequest : trade_in_requests
+Order "0..1" -- "N" TradeInRequest : order
+User "1" -- "N" Document : documents
+User "1" -- "N" Review : reviews
+Car "1" -- "N" Review : reviews
+User "1" -- "N" Notification : notifications
+User "0..1" -- "N" ActivityLog : activity_logs
+User "0..1" -- "N" ExportHistory : export_history
+CarModel "1" -- "N" Lead : leads
+User "0..1" -- "N" Lead : assigned_leads
+
+@enduml

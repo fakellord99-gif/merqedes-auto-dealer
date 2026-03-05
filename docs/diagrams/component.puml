@@ -1,0 +1,49 @@
+@startuml Merqedes Dealer - Component Diagram
+!theme plain
+skinparam componentStyle rectangle
+
+package "Django Project" {
+  [accounts] as accounts
+  [cars] as cars
+  [bookings] as bookings
+  [orders] as orders
+  [documents] as documents
+  [reviews] as reviews
+  [notifications] as notifications
+  [exports] as exports
+  [core] as core
+}
+
+database "PostgreSQL" as db
+cloud "Media/Static" as storage
+
+accounts --> db : User, Role, UserProfile
+cars --> db : Car, CarBrand, CarModel, CarCategory, CarImage, CarSpecification, FavoriteCar
+bookings --> db : TestDriveBooking
+bookings --> accounts : User
+bookings --> cars : Car
+
+orders --> db : Order, Payment, TradeInRequest
+orders --> accounts : User
+orders --> cars : Car
+
+documents --> db : Document
+documents --> accounts : User
+documents --> storage : file uploads
+
+reviews --> db : Review
+reviews --> accounts : User
+reviews --> cars : Car
+
+notifications --> db : Notification
+notifications --> accounts : User
+
+exports --> db : ExportHistory
+exports --> accounts : User
+exports --> storage : export files
+
+core --> db : ActivityLog, Lead, Promotion
+core --> accounts : User
+core --> cars : CarModel
+
+@enduml

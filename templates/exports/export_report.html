@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Export reports - Merqedes Dealer{% endblock %}
+{% block content %}
+<h2>Export reports</h2>
+<p class="text-muted">Download car list or your orders in Excel, Word, or PDF.</p>
+<form method="post" action="">
+    {% csrf_token %}
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label class="form-label">Export type</label>
+            <select name="export_type" class="form-select">
+                {% for value, label in export_types %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Format</label>
+            <select name="format" class="form-select">
+                {% for value, label in formats %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary">Download</button>
+        </div>
+    </div>
+</form>
+{% endblock %}

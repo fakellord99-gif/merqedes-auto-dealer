@@ -1,0 +1,232 @@
+@startuml Merqedes Dealer - Database Schema
+!theme plain
+skinparam linetype ortho
+
+entity "accounts_user" as user {
+  * id : bigint PK
+  --
+  email : varchar(254) UK
+  password : varchar(128)
+  first_name : varchar(150)
+  last_name : varchar(150)
+  phone : varchar(20)
+  role_id : FK
+  is_staff : bool
+  is_active : bool
+  is_superuser : bool
+  date_joined : datetime
+  last_login : datetime
+}
+
+entity "accounts_userprofile" as profile {
+  * user_id : bigint PK,FK
+  --
+  avatar : varchar(100)
+  address : text
+  date_of_birth : date
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity "accounts_role" as role {
+  * id : bigint PK
+  --
+  name : varchar(50) UK
+  display_name : varchar(100)
+  created_at : datetime
+}
+
+entity "accounts_role_permissions" as role_perm {
+  * id : bigint PK
+  role_id : FK
+  permission_id : FK
+}
+
+entity "cars_carbrand" as brand {
+  * id : bigint PK
+  --
+  name : varchar(100) UK
+  country : varchar(100)
+  logo : varchar(100)
+  created_at : datetime
+}
+
+entity "cars_carcategory" as category {
+  * id : bigint PK
+  --
+  name : varchar(100) UK
+  slug : varchar(100) UK
+  description : text
+  created_at : datetime
+}
+
+entity "cars_carmodel" as model {
+  * id : bigint PK
+  --
+  brand_id : FK
+  name : varchar(100)
+  category_id : FK
+}
+
+entity "cars_car" as car {
+  * id : bigint PK
+  --
+  car_model_id : FK
+  vin : varchar(17) UK
+  year : int
+  price : decimal
+  mileage : int
+  color : varchar(50)
+  status : varchar(20)
+  description : text
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity "cars_carimage" as carimg {
+  * id : bigint PK
+  --
+  car_id : FK
+  image : varchar(100)
+  caption : varchar(200)
+  is_primary : bool
+  order : smallint
+}
+
+entity "cars_carspecification" as spec {
+  * id : bigint PK
+  --
+  car_id : FK
+  name : varchar(100)
+  value : varchar(255)
+}
+
+entity "cars_favoritecar" as fav {
+  * id : bigint PK
+  --
+  user_id : FK
+  car_id : FK
+  created_at : datetime
+}
+
+entity "bookings_testdrivebooking" as booking {
+  * id : bigint PK
+  --
+  user_id : FK
+  car_id : FK
+  preferred_date : date
+  preferred_time : time
+  status : varchar(20)
+  notes : text
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity "orders_order" as order {
+  * id : bigint PK
+  --
+  user_id : FK
+  car_id : FK
+  total_amount : decimal
+  status : varchar(20)
+  delivery_address : text
+  notes : text
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity "orders_payment" as payment {
+  * id : bigint PK
+  --
+  order_id : FK
+  amount : decimal
+  method : varchar(20)
+  status : varchar(20)
+  transaction_id : varchar(255)
+  paid_at : datetime
+  created_at : datetime
+}
+
+entity "documents_document" as document {
+  * id : bigint PK
+  --
+  user_id : FK
+  doc_type : varchar(30)
+  file : varchar(100)
+  original_filename : varchar(255)
+  mime_type : varchar(100)
+  file_size : int
+  description : varchar(500)
+  created_at : datetime
+}
+
+entity "reviews_review" as review {
+  * id : bigint PK
+  --
+  user_id : FK
+  car_id : FK
+  rating : smallint
+  title : varchar(200)
+  text : text
+  is_approved : bool
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity "notifications_notification" as notification {
+  * id : bigint PK
+  --
+  user_id : FK
+  notification_type : varchar(20)
+  title : varchar(200)
+  message : text
+  link : varchar(200)
+  is_read : bool
+  created_at : datetime
+}
+
+entity "core_activitylog" as activitylog {
+  * id : bigint PK
+  --
+  user_id : FK
+  action : varchar(20)
+  model_name : varchar(100)
+  object_id : int
+  message : text
+  ip_address : varchar(45)
+  user_agent : varchar(500)
+  created_at : datetime
+}
+
+entity "exports_exporthistory" as exphistory {
+  * id : bigint PK
+  --
+  user_id : FK
+  export_format : varchar(10)
+  export_type : varchar(100)
+  file_name : varchar(255)
+  created_at : datetime
+}
+
+user ||--o| profile : "1:1"
+user }o--|| role : "N:1"
+brand ||--o{ model : "1:N"
+category ||--o{ model : "1:N"
+model ||--o{ car : "1:N"
+car ||--o{ carimg : "1:N"
+car ||--o{ spec : "1:N"
+user ||--o{ fav : "1:N"
+car ||--o{ fav : "1:N"
+user ||--o{ booking : "1:N"
+car ||--o{ booking : "1:N"
+user ||--o{ order : "1:N"
+car ||--o{ order : "1:N"
+order ||--o{ payment : "1:N"
+user ||--o{ document : "1:N"
+user ||--o{ review : "1:N"
+car ||--o{ review : "1:N"
+user ||--o{ notification : "1:N"
+user ||--o{ activitylog : "1:N"
+user ||--o{ exphistory : "1:N"
+
+@enduml

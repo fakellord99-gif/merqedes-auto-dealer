@@ -1,0 +1,24 @@
+@startuml Login - Sequence Diagram
+actor User
+participant "Browser" as Browser
+participant "Django View" as View
+participant "Auth Backend" as Auth
+participant "ActivityLog" as Log
+database "Session Store" as Session
+
+User -> Browser : Enter email & password
+Browser -> View : POST /accounts/login/
+View -> View : LoginForm(request.POST)
+View -> Auth : authenticate(email, password)
+Auth --> View : User or None
+alt authenticated
+  View -> View : login(request, user)
+  View -> Session : Save session
+  View -> Log : ActivityLogService.log(user, "login")
+  View --> Browser : Redirect to home
+  Browser --> User : Show dashboard
+else not authenticated
+  View --> Browser : Form errors
+  Browser --> User : Show "Invalid email or password"
+end
+@enduml

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My Orders - Merqedes Dealer{% endblock %}
+{% block content %}
+<h2>My orders</h2>
+<table class="table">
+    <thead><tr><th>Order</th><th>Car</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for order in orders %}
+    <tr>
+        <td><a href="{% url 'order_detail' order.pk %}">#{{ order.id }}</a></td>
+        <td>{{ order.car.car_model.brand.name }} {{ order.car.car_model.name }}</td>
+        <td>{{ order.total_amount }} €</td>
+        <td><span class="badge bg-secondary">{{ order.get_status_display }}</span></td>
+        <td>{{ order.created_at|date:"Y-m-d" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No orders yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
